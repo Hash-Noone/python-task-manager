@@ -1,47 +1,40 @@
 # Python Task Manager
 
-A command-line app for keeping a local to-do list. You can add, list,
-complete, and delete tasks, and pick up where you left off the next time you run it.
+## Overview
 
-## Requirements
+The Python Task Manager is a command-line application for keeping a local to-do list. It uses the Python standard library and saves your tasks between sessions.
 
-- Python 3.10 or later (the menu uses `match`/`case`).
-- No third-party packages are required.
+## Problem Statement
 
-## Run the app
+A plain list records what needs doing but does not distinguish open tasks from finished ones. This project gives each task a completion state and lets you update the list without leaving the terminal.
 
-From the repository directory, run:
+**Key Features**
 
-```sh
+- Add tasks with non-blank titles.
+- View a numbered list with `✗` for incomplete tasks and `✓` for completed tasks.
+- Complete or delete a task by entering its number.
+- Save changes automatically and reload the list on startup.
+
+## Getting Started
+
+With Python 3.10 or later installed, run this from the repository root:
+
+```bash
 python3 main.py
 ```
 
-## Use the menu
+With an empty list, choose **1. Add Task** and enter `Buy milk`. Choose **2. View Tasks** to see `1. [✗] Buy milk`. Choose **3. Complete Task** and enter `1`; the next listing shows `1. [✓] Buy milk`. Choose **4. Delete Task** to remove a task by number or **5. Save and Exit** to close the app.
 
-| Option | Action |
-| --- | --- |
-| `1` Add Task | Enter a non-blank title to create a task. |
-| `2` View Tasks | List numbered tasks. `✗` means incomplete and `✓` means complete. |
-| `3` Complete Task | Enter the number shown next to the task to mark it complete. |
-| `4` Delete Task | Enter the number shown next to the task to remove it. |
-| `5` Save and Exit | Save the current list and close the app. |
+## Architecture & Design Decisions
 
-For example, with an empty list, choose `1` and enter `Buy milk`. Choose `2`
-to see `1. [✗] Buy milk`, then choose `3` and enter `1`. Choose `2` again to
-see `1. [✓] Buy milk`, then choose `5` to exit.
+- `main.py` runs the interactive menu. `task.py` defines a task with a title and a completion state.
+- `task_manager.py` manages the in-memory list. The menu uses one-based task numbers; the manager uses zero-based indexes.
+- `storage.py` reads and writes `tasks.json` in the current working directory. Each record has a `title` and a boolean `completed` value. If the file does not exist, the app starts with an empty list. Git ignores the local data file.
 
-## Project structure
+## Current Status
 
-| File | Role |
-| --- | --- |
-| `main.py` | Runs the interactive menu and handles user input. |
-| `task.py` | Defines a task and its completion state. |
-| `task_manager.py` | Adds, displays, completes, and deletes tasks in memory. |
-| `storage.py` | Converts tasks to and from JSON. |
+The task menu and local persistence are implemented. There is no automated test suite. To check persistence manually, add and complete a task, choose **5. Save and Exit**, then reopen the app from the same directory and choose **2. View Tasks** to see that the task is still marked complete.
 
-## Local storage
+## Why This Project Exists
 
-The app loads `tasks.json` from the current working directory on startup. If the
-file does not exist, the app starts with an empty list. It writes the file when
-you add, complete, or delete a task, and when you choose **Save and Exit**. Each
-record contains a `title` and a `completed` boolean. Git ignores this local file.
+This project demonstrates how a small Python program can separate task state, list operations, terminal interaction, and JSON storage.
